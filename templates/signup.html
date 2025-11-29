@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventure Crew | Sign Up</title>
+  <!-- Load Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Transparent glassmorphism signup page */
+    :root {
+      --accent: #ff9800;
+      --primary: #d63b45;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --text: #fff;
+      --muted: rgba(255, 255, 255, 0.85);
+      --glass-blur: 8px;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Flask-specific background URL restored */
+      background: url("{{ url_for('static', filename='images/signup.jpg') }}") no-repeat center center/cover;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 22px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    /* Styling for the server-side message box (Flask 'msg') */
+    .msg {
+      background: rgba(255, 0, 0, 0.12);
+      color: #ffdede;
+      padding: 8px;
+      border-radius: 8px;
+      margin-bottom: 15px; /* Increased margin for better look */
+      text-align: center;
+      font-size: 14px;
+    }
+    
+    .msg.success { /* Optional styling for a success message */
+      background: rgba(0, 255, 0, 0.12);
+      color: #c4ffc4;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input {
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+    
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(255, 152, 0, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+
+    button {
+      background: linear-gradient(90deg, var(--accent), #f78d05);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #111;
+      box-shadow: 0 8px 18px rgba(255, 152, 0, 0.18);
+      transition: transform 0.12s, box-shadow 0.12s;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255, 152, 0, 0.25);
+    }
+
+    .small {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .small a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+    
+    .small a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 12px;
+      }
+      .card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <!-- Flask URL restored -->
+      <a href="{{ url_for('index') }}" class="logo">Adventure Crew</a> 
+      <h2>Create Your Account</h2>
+      <p class="subtitle">Start booking your next adventure today ✈️</p>
+
+      <!-- Jinja logic for displaying Flask messages restored -->
+      {% if msg %}
+      <div class="msg">{{ msg }}</div>
+      {% endif %}
+
+      <!-- Form action restored for Flask submission -->
+      <form id="signup-form" action="{{ url_for('signup') }}" method="POST">
+        <input type="text" id="username" name="username" placeholder="Username" required />
+        <input type="email" id="email" name="email" placeholder="Email Address" required />
+        <input type="password" id="password" name="password" placeholder="Password" required />
+        <input
+          type="password"
+          id="confirm_password"
+          name="confirm_password"
+          placeholder="Confirm_Password"
+          required
+        />
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <div class="small">
+        Already have an account?
+        <!-- Flask URL restored -->
+        <a href="{{ url_for('login') }}">Log In</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('signup-form').addEventListener('submit', function(event) {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        
+        // Simple client-side check to prevent unnecessary server requests
+        if (password !== confirmPassword) {
+            // Preventing alert() as per instructions, will use a custom message box if needed, 
+            // but for simple validation, letting Flask handle the full error flow is cleaner.
+            // However, this prevents submission if the passwords don't match.
+            alert('Passwords do not match! Please check your input.');
+            event.preventDefault(); 
+            return;
+        }
+
+        if (password.length < 6) {
+            alert('Password must be at least 6 characters long.');
+            event.preventDefault();
+            return;
+        }
+
+        // If validation passes, the form is submitted to Flask via the restored action="{{ url_for('signup') }}"
+    });
+  </script>
+</body>
+</html>

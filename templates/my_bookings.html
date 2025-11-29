@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | Adventure Crew</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #d63b45; /* red */
+      --accent: #ff9800;  /* orange */
+      --light: #ffffff;
+      --muted: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.2);
+      --blur: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: url("{{ url_for('static', filename='images/f-t.jpg') }}")
+        no-repeat center center/cover;
+      color: var(--light);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(var(--blur));
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .logout-btn {
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 0.3rem 1rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: var(--accent);
+      color: #111;
+    }
+
+    main {
+      padding: 3rem 0 5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Booking Card */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      backdrop-filter: blur(var(--blur));
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      color: var(--muted);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1rem;
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+    }
+
+    td {
+      font-size: 0.95rem;
+      color: var(--light);
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 2rem;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(90deg, var(--accent), #f78d05);
+      color: #111;
+      font-weight: 700;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,152,0,0.4);
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 1.5rem 0;
+      backdrop-filter: blur(var(--blur));
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <a href="{{ url_for('index') }}" class="logo">Adventure Crew</a>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('flights') }}">Flights</a>
+        <a href="{{ url_for('trains') }}">Trains & Cabs</a>
+        <a href="{{ url_for('activities') }}">Activities</a>
+        <a href="{{ url_for('my_bookings') }}" class="active">My Bookings</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1>My Bookings</h1>
+
+      <div class="booking-card">
+        {% if bookings %}
+        <table>
+          <tr>
+            <th>Username</th>
+            <th>Booking Type</th>
+            <th>Details</th>
+            <th>Booking Date</th>
+          </tr>
+          {% for b in bookings %}
+          <tr>
+            <td>{{ b[3] }}</td>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+            <td>{{ b[2] }}</td>
+          </tr>
+          {% endfor %}
+        </table>
+        {% else %}
+          <div class="empty">
+            <p>No bookings yet. Start your next adventure now!</p>
+            <a href="{{ url_for('activities') }}" class="back-btn">Book Now</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Adventure Crew. All Rights Reserved.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Crew | Train & Cab Booking</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+        :root {
+            --color-primary: #d63b45;
+            --color-accent: #ff9800;
+            --color-text-dark: #1f2937;
+            --color-background: url('static/images/bg.jpg'); /* ✅ background image */
+            --glass-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--color-background) no-repeat center center/cover;
+            min-height: 100vh;
+            margin: 0;
+            backdrop-filter: blur(6px);
+            color: var(--color-text-dark);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(var(--blur));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #fff8e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .username {
+            color: #fff;
+            font-weight: 600;
+            margin-right: 1rem;
+        }
+
+        .logout-btn {
+            padding: 0.3rem 0.8rem;
+            border: 1px solid var(--color-accent);
+            border-radius: 20px;
+            background: transparent;
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--color-accent);
+            color: var(--color-primary);
+        }
+
+        main {
+            padding-top: 2rem;
+            padding-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.3);
+        }
+
+        /* ✅ Glass effect booking card */
+        .booking-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #fff;
+        }
+
+        .booking-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            padding: 0.75rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border: 2px solid var(--color-accent);
+            background-color: transparent;
+            color: var(--color-accent);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:first-child {
+            border-radius: 0.5rem 0 0 0.5rem;
+        }
+
+        .toggle-btn:last-child {
+            border-radius: 0 0.5rem 0.5rem 0;
+            border-left: none;
+        }
+
+        .toggle-btn.active {
+            background-color: var(--color-accent);
+            color: #fff;
+        }
+
+        .form-layout {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-layout { grid-template-columns: repeat(2, 1fr); }
+            .full-span { grid-column: 1 / -1; }
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 0.5rem;
+            color: white;
+        }
+
+        .form-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-accent);
+            color: white;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background-color: #f78d05;
+            transform: scale(1.02);
+        }
+
+        footer {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ✅ Header with username and logout -->
+    <header>
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">Adventure Crew</a>
+            <nav>
+                <a href="{{ url_for('index') }}">Expeditions</a>
+                <a href="{{ url_for('flights') }}">Flights</a>
+                <a href="{{ url_for('trains') }}" class="active">Trains & Cabs</a>
+                <a href="{{ url_for('activities') }}">Activities</a>
+                <a href="#">My Bookings</a>
+                <span class="username">Welcome, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Rail & Road Travel Booking</h1>
+            <div class="booking-card">
+                <div class="booking-toggle">
+                    <button id="train-btn" class="toggle-btn active" onclick="showForm('train')">Train Booking</button>
+                    <button id="cab-btn" class="toggle-btn" onclick="showForm('cab')">Cab / Car Rental</button>
+                </div>
+
+                <form id="train-form" class="form-layout" style="display: grid;">
+                    <div class="form-group full-span">
+                        <h2 style="color:#fff;">Train Search</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-origin" class="form-label">From Station</label>
+                        <input type="text" id="train-origin" name="train-origin" placeholder="New Delhi (NDLS)" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-destination" class="form-label">To Station</label>
+                        <input type="text" id="train-destination" name="train-destination" placeholder="Jaipur (JP)" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-date" class="form-label">Date of Journey</label>
+                        <input type="date" id="train-date" name="train-date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-class" class="form-label">Class</label>
+                        <select id="train-class" name="train-class" class="form-input" required>
+                            <option value="AC1">First AC</option>
+                            <option value="AC2">Second AC</option>
+                            <option value="AC3">Third AC</option>
+                            <option value="SL">Sleeper</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-span">
+                        <button type="submit" class="search-btn">Search Trains</button>
+                    </div>
+                </form>
+
+                <form id="cab-form" class="form-layout" style="display: none;">
+                    <div class="form-group full-span">
+                        <h2 style="color:#fff;">Car Rental Search</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="cab-pickup-city" class="form-label">Pickup City</label>
+                        <input type="text" id="cab-pickup-city" name="cab-pickup-city" placeholder="City Name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cab-dropoff-city" class="form-label">Drop-off City</label>
+                        <input type="text" id="cab-dropoff-city" name="cab-dropoff-city" placeholder="Leave empty for local booking" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="cab-pickup-date" class="form-label">Pickup Date</label>
+                        <input type="date" id="cab-pickup-date" name="cab-pickup-date" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cab-pickup-time" class="form-label">Pickup Time</label>
+                        <input type="time" id="cab-pickup-time" name="cab-pickup-time" class="form-input" value="10:00" required>
+                    </div>
+                    <div class="form-group full-span">
+                        <button type="submit" class="search-btn">Search Cabs</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2025 Adventure Crew. All rail and road searches are mockups for demonstration.
+    </footer>
+
+    <script>
+        function showForm(type) {
+            const trainForm = document.getElementById('train-form');
+            const cabForm = document.getElementById('cab-form');
+            const trainBtn = document.getElementById('train-btn');
+            const cabBtn = document.getElementById('cab-btn');
+            if (type === 'train') {
+                trainForm.style.display = 'grid';
+                cabForm.style.display = 'none';
+                trainBtn.classList.add('active');
+                cabBtn.classList.remove('active');
+            } else {
+                trainForm.style.display = 'none';
+                cabForm.style.display = 'grid';
+                trainBtn.classList.remove('active');
+                cabBtn.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Crew | Activities</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      
+      --primary: #d63b45; /* Red */
+      --accent: #ff9800;  /* Orange */
+      --light: #ffffff;
+      --bg-gradient: linear-gradient(135deg, rgba(214,59,69,0.95), rgba(255,152,0,0.85));
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --text-dark: #1f2937;
+      --muted: #e0e0e0;
+      --border-glass: rgba(255,255,255,0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: url("{{ url_for('static', filename='images/act.jpg') }}")
+    }
+
+    /* Header */
+    header {
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(var(--blur));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    header .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+    .logo {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+      padding: 0.4rem 0.8rem;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--accent);
+    }
+    .username {
+      color: var(--light);
+      font-weight: 600;
+      margin-right: 10px;
+    }
+    .logout-btn {
+      background-color: var(--accent);
+      color: var(--light);
+      border: none;
+      border-radius: 9999px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .logout-btn:hover { background-color: #f78d05; }
+
+    /* Hero Section */
+    .hero {
+      background: url("{{ url_for('static', filename='images/act.jpg') }}")
+
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: #fff8e1;
+    }
+
+    /* Activities Section */
+    main {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 35px rgba(214,59,69,0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .card-content {
+      padding: 1.2rem;
+    }
+
+    .card-content h3 {
+      margin-top: 0.3rem;
+      color: var(--primary);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .card-content p {
+      color: var(--text-dark);
+      opacity: 0.9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .book-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      transition: all 0.3s;
+    }
+    .book-btn:hover {
+      background: #f78d05;
+      transform: scale(1.03);
+    }
+
+    footer {
+      background: #f3f4f6;
+      text-align: center;
+      padding: 1.2rem;
+      color: #6b7280;
+      font-size: 0.9rem;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.2rem; }
+      .hero p { font-size: 1rem; padding: 0 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <a href="{{ url_for('index') }}" class="logo">Adventure Crew</a>
+      <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('flights') }}">Flights</a>
+        <a href="{{ url_for('trains') }}">Trains</a>
+        <a href="{{ url_for('activities') }}" class="active">Activities</a>
+        <a href="#">My Bookings</a>
+
+        {% if session.get('username') %}
+          <span class="username">Hi, {{ session['username'] }} 👋</span>
+          <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+            <button class="logout-btn" type="submit">Logout</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="logout-btn">Login</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Unleash Your Adventure!</h1>
+    <p>Pick your dream activity — diving, safaris, treks, sky rides, and more.</p>
+  </section>
+  <form action="{{ url_for('book_item') }}" method="post">
+  <input type="hidden" name="type" value="Activity">
+  <input type="hidden" name="details" value="Goa Beach Party">
+  <a href="{{ url_for('book_activity') }}?activity=Goa Beach Party" class="book-btn">Book Now</a>
+</form>
+
+  <!-- Activities Grid -->
+  <main>
+    <h2>Top Experiences</h2>
+    <div class="grid">
+      <!-- Goa Beach Party -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/goa_party.jpg') }}" alt="Goa Beach Party">
+        <div class="card-content">
+          <h3>Goa Beach Party</h3>
+          <p>Dance under the stars with live DJs, bonfires, and waves in Goa’s most happening beaches.</p>
+          <a href="{{ url_for('book_activity') }}?activity=Goa Beach Party" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Scuba Diving -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/Scuba Diving.jpg') }}" alt="Scuba Diving">
+        <div class="card-content">
+          <h3>Scuba Diving</h3>
+          <p>Swim with colorful corals and discover the breathtaking marine world beneath.</p>
+          <a href="{{ url_for('book_activity') }}?activity=Scuba Diving" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Hot Air Balloon -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/hot_air_balloon.jpg') }}" alt="Hot Air Balloon">
+        <div class="card-content">
+          <h3>Hot Air Balloon Ride</h3>
+          <p>Soar above landscapes and enjoy a sunrise view that’s straight out of dreams.</p>
+          <a href="{{ url_for('book_activity') }}?activity=Hot Air Balloon Ride" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Desert Safari -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/desert_safari.jpg') }}" alt="Desert Safari">
+        <div class="card-content">
+          <h3>Desert Safari</h3>
+          <p>Ride across dunes, enjoy camel rides, and experience an authentic desert feast.</p>
+         <a href="{{ url_for('book_activity') }}?activity=Desert Safari" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Skydiving -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/skydiving.jpg') }}" alt="Skydiving">
+        <div class="card-content">
+          <h3>Skydiving</h3>
+          <p>Free-fall from the skies and feel the rush of pure adrenaline in Dubai or Goa!</p>
+          <a href="{{ url_for('book_activity') }}?activity=Skydiving" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Trekking -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/trekking.jpg') }}" alt="Mountain Trekking">
+        <div class="card-content">
+          <h3>Mountain Trekking</h3>
+          <p>Conquer scenic trails and enjoy nature’s serenity on a Himalayan or Sahyadri trek.</p>
+          <a href="{{ url_for('book_activity') }}?activity=Mountain Trekking" class="book-btn">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Spa & Wellness -->
+      <div class="card">
+        <img src="{{ url_for('static', filename='images/spa.jpg') }}" alt="Spa Retreat">
+        <div class="card-content">
+          <h3>Spa & Wellness Retreat</h3>
+          <p>Relax your mind and body with luxury spa therapies and beachside yoga sessions.</p>
+          <a href="{{ url_for('book_activity') }}?activity=Spa & Wellness Retreat" class="book-btn">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 Adventure Crew. All Rights Reserved.
+  </footer>
+</body>
+</html>

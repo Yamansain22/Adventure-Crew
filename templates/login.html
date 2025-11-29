@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adventure Crew — Login</title>
+
+  <style>
+    /* Single-file CSS for transparent glass login form */
+    :root{
+      --accent:#ff9800;
+      --primary:#d63b45;
+      --card-bg: rgba(255,255,255,0.08); /* faint card */
+      --card-border: rgba(255,255,255,0.18);
+      --input-bg: rgba(255,255,255,0.06);
+      --text: #fff;
+      --muted: rgba(255,255,255,0.85);
+      --glass-blur: 8px;
+    }
+
+    /* page + full background */
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:var(--text);
+    }
+
+    /* background image: use Flask static path */
+    body{
+      background-image: url("{{ url_for('static', filename='images/login-bg.jpg') }}");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* optional dark overlay so white text is readable */
+    body::before{
+      content:"";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.55));
+      z-index:0;
+    }
+
+    /* container sits above overlay */
+    .wrap{
+      position:relative;
+      z-index:1;
+      width:100%;
+      max-width:420px;
+      padding:28px;
+      margin: 48px;
+    }
+
+    /* glass card */
+    .card{
+      background: var(--card-bg);
+      border:1px solid var(--card-border);
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .logo {
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--primary),var(--accent));
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:800;
+      font-size:18px;
+      color:white;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .brand h1{
+      font-size:18px;
+      margin:0;
+      color:var(--muted);
+      letter-spacing:0.2px;
+    }
+
+    h2{
+      color:var(--muted);
+      margin:8px 0 18px 0;
+      font-size:20px;
+      text-align:center;
+    }
+
+    .msg{
+      background: rgba(255,0,0,0.12);
+      color:#ffdede;
+      padding:8px 10px;
+      border-radius:8px;
+      margin-bottom:12px;
+      font-size:14px;
+      text-align:center;
+    }
+
+    form { display:flex; flex-direction:column; gap:12px; }
+
+    .input{
+      background: var(--input-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding:12px 14px;
+      border-radius:10px;
+      color:var(--muted);
+      font-size:15px;
+      outline:none;
+      transition: box-shadow .15s, border-color .15s, transform .08s;
+      -webkit-appearance:none;
+    }
+    .input::placeholder{ color: rgba(255,255,255,0.6); }
+
+    .input:focus{
+      border-color: rgba(255,152,0,0.9);
+      box-shadow: 0 6px 18px rgba(255,152,0,0.08);
+      transform: translateY(-1px);
+      color:white;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .actions{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:6px;
+    }
+
+    .btn{
+      background: linear-gradient(90deg,var(--accent), #f78d05);
+      color: #111;
+      border:none;
+      padding:12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(255,152,0,0.18);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,152,0,0.22); }
+
+    .small{
+      text-align:center;
+      margin-top:10px;
+      font-size:14px;
+      color: rgba(255,255,255,0.82);
+    }
+    .small a{ color: #fff; font-weight:600; text-decoration:underline; }
+
+    /* responsive */
+    @media (max-width:480px){
+      .wrap { padding:16px; margin:22px; max-width:95%; }
+      .card { padding:20px; border-radius:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="region" aria-label="Login form">
+      <div class="brand">
+        <div class="logo">AC</div>
+        <h1>Adventure Crew</h1>
+      </div>
+
+      <h2>Welcome back — continue your journey</h2>
+
+      {% if msg %}
+        <div class="msg">{{ msg }}</div>
+      {% endif %}
+
+      <!-- keep your action and names same -->
+      <form action="{{ url_for('login') }}" method="POST" autocomplete="on">
+        <input class="input" type="text" name="email" placeholder="Email or username" required autofocus>
+        <input class="input" type="password" name="password" placeholder="Password" required>
+
+        <div class="actions">
+          <button class="btn" type="submit">Log In</button>
+        </div>
+
+        <div class="small">Don't have an account? <a href="{{ url_for('signup') }}">Sign up</a></div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

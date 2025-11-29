@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adventure Crew | Home</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    :root {
+      --primary: #d63b45;
+      --accent: #ff9800;
+      --light: #fff8e1;
+      --text-dark: #1f2937;
+      --glass-bg: rgba(255,255,255,0.1);
+      --border: rgba(255,255,255,0.25);
+      --blur: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-image: url("{{ url_for('static', filename='images/hero.jpg') }}");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      color: white;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    header .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .logo {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+
+    .user-greeting {
+      color: var(--light);
+      font-weight: 600;
+    }
+
+    .sign-in-btn {
+      padding: 0.3rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 9999px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .sign-in-btn:hover {
+      background-color: var(--accent);
+      color: #111;
+    }
+
+    .hero-banner {
+      text-align: center;
+      padding: 8rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 2.5rem 3.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .hero-content h1 {
+      font-size: 3rem;
+      color: var(--accent);
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      margin-top: 1rem;
+      color: var(--light);
+    }
+
+    /* Layout for Booking + Weather */
+    .booking-weather-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: -4rem auto 3rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .booking-card, .weather-card {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 2rem;
+      border-radius: 1rem;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .booking-card { flex: 2; min-width: 550px; }
+    .weather-card { flex: 1; min-width: 280px; max-width: 350px; }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .form-input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      backdrop-filter: blur(4px);
+    }
+
+    .form-input::placeholder { color: #ddd; }
+
+    .search-btn {
+      grid-column: span 2;
+      background: linear-gradient(90deg, var(--accent), #f78d05);
+      color: #111;
+      padding: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .search-btn:hover { transform: scale(1.03); }
+
+    /* Weather form styles */
+    .weather-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .weather-card input {
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+
+    .weather-btn {
+      padding: 0.75rem;
+      border: none;
+      background: linear-gradient(90deg, var(--accent), #f78d05);
+      border-radius: 0.5rem;
+      color: #111;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .weather-btn:hover { transform: scale(1.03); }
+
+    .weather-result {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: var(--light);
+      text-align: center;
+    }
+
+    section { position: relative; z-index: 2; margin-top: 2rem; }
+    h2 { text-align: center; color: var(--accent); font-size: 2rem; margin-bottom: 1.5rem; text-shadow: 1px 1px 5px rgba(0,0,0,0.6); }
+    .destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 1200px; margin: auto; padding: 2rem; }
+    .destination-card { background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; backdrop-filter: blur(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); transition: transform 0.3s ease; }
+    .destination-card:hover { transform: translateY(-6px); }
+    .destination-card img { width: 100%; height: 200px; object-fit: cover; }
+    .destination-info { padding: 1rem; }
+    .destination-info h4 { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .destination-info p { font-size: 0.9rem; color: #eee; }
+    footer { text-align: center; padding: 1.5rem; color: #ccc; background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.1); margin-top: 3rem; }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="container">
+    <a href="{{ url_for('index') }}" class="logo">Adventure Crew</a>
+    <nav>
+      <a href="{{ url_for('index') }}" class="active">Expeditions</a>
+      <a href="{{ url_for('flights') }}">Flights</a>
+      <a href="{{ url_for('trains') }}">Trains & Cabs</a>
+      <a href="{{ url_for('activities') }}">Activities</a>
+      <a href="#">My Bookings</a>
+      {% if session.get('username') %}
+        <span class="user-greeting">👋 Hello, {{ session['username'] }}!</span>
+        <a href="{{ url_for('logout') }}" class="sign-in-btn">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="sign-in-btn">Sign In</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h1>Explore. Party. Travel. Repeat 🎉</h1>
+      <p>Find your next wild night or adventure escape around the world.</p>
+    </div>
+  </section>
+
+  <!-- ✅ Combined container -->
+  <div class="booking-weather-container">
+    <!-- Booking -->
+    <div class="booking-card">
+      <form class="booking-form" action="{{ url_for('index') }}" method="GET">
+        <div>
+          <label class="form-label">Destination</label>
+          <select class="form-input" name="destination" required>
+            <option value="">Select</option>
+            <option>Goa Beach Party</option>
+            <option>Thailand Full Moon</option>
+            <option>Bali Club Tour</option>
+            <option>Dubai Skydive</option>
+            <option>Ibiza Night Festival</option>
+            <option>Las Vegas Club Crawl</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-input" name="checkin" required>
+        </div>
+        <div>
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-input" name="checkout" required>
+        </div>
+        <div>
+          <label class="form-label">Travelers</label>
+          <input type="number" min="1" class="form-input" name="travelers" required>
+        </div>
+        <button type="submit" class="search-btn">Find Adventures</button>
+      </form>
+    </div>
+
+    <!-- Weather -->
+    <div class="weather-card">
+      <h3>Check Weather 🌤️</h3>
+      <form action="{{ url_for('index') }}" method="POST">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit" class="weather-btn">Get Weather</button>
+      </form>
+      {% if weather %}
+        <div class="weather-result">
+          <p><strong>{{ weather['name'] }}</strong></p>
+          <p>🌡️ {{ weather['main']['temp'] }}°C</p>
+          <p>{{ weather['weather'][0]['description']|title }}</p>
+        </div>
+      {% elif msg %}
+        <div class="weather-result"><p>{{ msg }}</p></div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ✅ Top Party Destinations -->
+  <section>
+    <h2>Top Party Destinations</h2>
+    <div class="destination-grid">
+      <div class="destination-card">
+        <img src="{{ url_for('static', filename='images/goa_party.jpg') }}" alt="Goa Beach">
+        <div class="destination-info">
+          <h4>Goa Beach Escape</h4>
+          <p>Party till dawn on Baga Beach — sun, sand, and beats await you!</p>
+        </div>
+      </div>
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80" alt="Thailand">
+        <div class="destination-info">
+          <h4>Thailand Full Moon Party</h4>
+          <p>Dance beneath neon skies in Koh Phangan’s legendary beach bash.</p>
+        </div>
+      </div>
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1470&q=80" alt="Bali">
+        <div class="destination-info">
+          <h4>Bali Beach Club Nights</h4>
+          <p>Luxury beach lounges, sunset cocktails, and international DJs.</p>
+        </div>
+      </div>
+      <div class="destination-card">
+        <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1470&q=80" alt="Ibiza">
+        <div class="destination-info">
+          <h4>Ibiza Summer Festival</h4>
+          <p>Europe’s party capital with sunrise raves and world-class DJs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ Suggested Adventures -->
+  <section>
+    <h2>Suggested Adventures for You</h2>
+    <div class="destination-grid">
+      <div class="destination-card">
+        <img src="{{ url_for('static', filename='images/Scuba Diving.jpg') }}" alt="Scuba">
+        <div class="destination-info">
+          <h4>Scuba Diving in Bali</h4>
+          <p>Swim through coral reefs and experience the magic beneath the waves.</p>
+        </div>
+      </div>
+      <div class="destination-card">
+        <img src="{{ url_for('static', filename='images/Skydiving.jpg') }}" alt="Skydiving">
+        <div class="destination-info">
+          <h4>Skydiving Over Dubai</h4>
+          <p>Feel the ultimate thrill as you jump over Palm Jumeirah’s skyline.</p>
+        </div>
+      </div>
+      <div class="destination-card">
+        <img src="{{ url_for('static', filename='images/Kenya Safari.jpg') }}" alt="Kenya Safari">
+        <div class="destination-info">
+          <h4>Kenya Safari Expedition</h4>
+          <p>Witness lions, elephants, and giraffes in the heart of the Savannah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Adventure Crew ❤️
+</footer>
+</body>
+</html>
